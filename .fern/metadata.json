@@ -7,10 +7,10 @@
       "path": "github.com/wavix/wavix-go-sdk"
     }
   },
-  "originGitCommit": "d1a33a0219d7830d9521bb2e9cda091a3243490c",
+  "originGitCommit": "ef2549e8a5e2b491e721b1ced5d1020eb229d87a",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "3.2.0",
+  "requestedVersion": "3.3.0",
   "ciProvider": "github",
-  "sdkVersion": "v3.2.0"
+  "sdkVersion": "v3.3.0"
 }
