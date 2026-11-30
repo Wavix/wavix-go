@@ -22556,7 +22556,8 @@ var (
 	whatsAppProblemFieldInstance              = big.NewInt(1 << 4)
 	whatsAppProblemFieldErrorClass            = big.NewInt(1 << 5)
 	whatsAppProblemFieldErrorCode             = big.NewInt(1 << 6)
-	whatsAppProblemFieldServiceWindowClosedAt = big.NewInt(1 << 7)
+	whatsAppProblemFieldErrors                = big.NewInt(1 << 7)
+	whatsAppProblemFieldServiceWindowClosedAt = big.NewInt(1 << 8)
 )
 
 type WhatsAppProblem struct {
@@ -22566,7 +22567,7 @@ type WhatsAppProblem struct {
 	Title string `json:"title" url:"title"`
 	// HTTP status code of the response.
 	Status int `json:"status" url:"status"`
-	// Human-readable explanation of this occurrence of the problem.
+	// Human-readable explanation of this occurrence of the problem. For a validation error, a short summary: `errors` has the field-specific text.
 	Detail string `json:"detail" url:"detail"`
 	// Request ID of this occurrence of the problem.
 	Instance string `json:"instance" url:"instance"`
@@ -22579,6 +22580,8 @@ type WhatsAppProblem struct {
 	ErrorClass *WhatsAppProblemErrorClass `json:"error_class,omitempty" url:"error_class,omitempty"`
 	// Stable machine-readable error code. It's the problem type slug in upper case, with underscores in place of hyphens.
 	ErrorCode *string `json:"error_code,omitempty" url:"error_code,omitempty"`
+	// Every invalid field or query parameter of a request that failed validation. If more than 100 are invalid, it lists 100 of them. Absent on other errors, and if the request body or the query string can't be parsed.
+	Errors []*WhatsAppProblemError `json:"errors,omitempty" url:"errors,omitempty"`
 	// Time the 24-hour service window of the recipient closed. Returned with `service-window-closed`. It's `null` when the recipient never wrote to the sender or the last message is older than the retained history.
 	ServiceWindowClosedAt *time.Time `json:"service_window_closed_at,omitempty" url:"service_window_closed_at,omitempty"`
 
@@ -22636,6 +22639,13 @@ func (w *WhatsAppProblem) GetErrorCode() *string {
 		return nil
 	}
 	return w.ErrorCode
+}
+
+func (w *WhatsAppProblem) GetErrors() []*WhatsAppProblemError {
+	if w == nil {
+		return nil
+	}
+	return w.Errors
 }
 
 func (w *WhatsAppProblem) GetServiceWindowClosedAt() *time.Time {
@@ -22708,6 +22718,13 @@ func (w *WhatsAppProblem) SetErrorCode(errorCode *string) {
 	w.require(whatsAppProblemFieldErrorCode)
 }
 
+// SetErrors sets the Errors field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppProblem) SetErrors(errors []*WhatsAppProblemError) {
+	w.Errors = errors
+	w.require(whatsAppProblemFieldErrors)
+}
+
 // SetServiceWindowClosedAt sets the ServiceWindowClosedAt field and marks it as non-optional;
 // this prevents an empty or null value for this field from being omitted during serialization.
 func (w *WhatsAppProblem) SetServiceWindowClosedAt(serviceWindowClosedAt *time.Time) {
@@ -22751,6 +22768,126 @@ func (w *WhatsAppProblem) MarshalJSON() ([]byte, error) {
 }
 
 func (w *WhatsAppProblem) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// One invalid field or query parameter of a request that failed validation. Each item has either `pointer` or `parameter`, never both.
+var (
+	whatsAppProblemErrorFieldDetail    = big.NewInt(1 << 0)
+	whatsAppProblemErrorFieldPointer   = big.NewInt(1 << 1)
+	whatsAppProblemErrorFieldParameter = big.NewInt(1 << 2)
+)
+
+type WhatsAppProblemError struct {
+	// Why the field or parameter is invalid, such as `is required`. If `pointer` is `#`, it names the fields involved. Webhook URL problems are full sentences.
+	Detail string `json:"detail" url:"detail"`
+	// JSON Pointer to the invalid request body field, in URI fragment form. `#` points to the whole request body.
+	Pointer *string `json:"pointer,omitempty" url:"pointer,omitempty"`
+	// Name of the invalid query parameter.
+	Parameter *string `json:"parameter,omitempty" url:"parameter,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppProblemError) GetDetail() string {
+	if w == nil {
+		return ""
+	}
+	return w.Detail
+}
+
+func (w *WhatsAppProblemError) GetPointer() *string {
+	if w == nil {
+		return nil
+	}
+	return w.Pointer
+}
+
+func (w *WhatsAppProblemError) GetParameter() *string {
+	if w == nil {
+		return nil
+	}
+	return w.Parameter
+}
+
+func (w *WhatsAppProblemError) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppProblemError) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetDetail sets the Detail field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppProblemError) SetDetail(detail string) {
+	w.Detail = detail
+	w.require(whatsAppProblemErrorFieldDetail)
+}
+
+// SetPointer sets the Pointer field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppProblemError) SetPointer(pointer *string) {
+	w.Pointer = pointer
+	w.require(whatsAppProblemErrorFieldPointer)
+}
+
+// SetParameter sets the Parameter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppProblemError) SetParameter(parameter *string) {
+	w.Parameter = parameter
+	w.require(whatsAppProblemErrorFieldParameter)
+}
+
+func (w *WhatsAppProblemError) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppProblemError
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppProblemError(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppProblemError) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppProblemError
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppProblemError) String() string {
 	if w == nil {
 		return "<nil>"
 	}

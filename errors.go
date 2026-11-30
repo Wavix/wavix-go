@@ -7,7 +7,7 @@ import (
 	core "github.com/wavix/wavix-go-sdk/v3/core"
 )
 
-// Request failed. Missing or invalid parameter <param_name>
+// Request failed. A request parameter is missing or invalid, and `message` names it.
 type BadRequestError struct {
 	*core.APIError
 	Body any
