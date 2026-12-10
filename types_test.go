@@ -46051,6 +46051,14 @@ func TestSettersWhatsAppSendTemplate(t *testing.T) {
 		assert.NotNil(t, obj.explicitFields)
 	})
 
+	t.Run("SetCarousel", func(t *testing.T) {
+		obj := &WhatsAppSendTemplate{}
+		var fernTestValueCarousel *WhatsAppSendTemplateCarousel
+		obj.SetCarousel(fernTestValueCarousel)
+		assert.Equal(t, fernTestValueCarousel, obj.Carousel)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
 }
 
 func TestGettersWhatsAppSendTemplate(t *testing.T) {
@@ -46199,6 +46207,39 @@ func TestGettersWhatsAppSendTemplate(t *testing.T) {
 		_ = obj.GetButtons() // Should return zero value
 	})
 
+	t.Run("GetCarousel", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplate{}
+		var expected *WhatsAppSendTemplateCarousel
+		obj.Carousel = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCarousel(), "getter should return the property value")
+	})
+
+	t.Run("GetCarousel_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplate{}
+		obj.Carousel = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCarousel(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCarousel_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplate
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCarousel() // Should return zero value
+	})
+
 }
 
 func TestSettersMarkExplicitWhatsAppSendTemplate(t *testing.T) {
@@ -46334,6 +46375,37 @@ func TestSettersMarkExplicitWhatsAppSendTemplate(t *testing.T) {
 
 		// Act
 		obj.SetButtons(fernTestValueButtons)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetCarousel_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplate{}
+		var fernTestValueCarousel *WhatsAppSendTemplateCarousel
+
+		// Act
+		obj.SetCarousel(fernTestValueCarousel)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -46981,6 +47053,435 @@ func TestSettersMarkExplicitWhatsAppSendTemplateButton(t *testing.T) {
 
 		// Act
 		obj.SetCallContextPayload(fernTestValueCallContextPayload)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersWhatsAppSendTemplateCarousel(t *testing.T) {
+	t.Run("SetCards", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateCarousel{}
+		var fernTestValueCards []*WhatsAppSendTemplateCarouselCardsItem
+		obj.SetCards(fernTestValueCards)
+		assert.Equal(t, fernTestValueCards, obj.Cards)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateCarousel(t *testing.T) {
+	t.Run("GetCards", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarousel{}
+		var expected []*WhatsAppSendTemplateCarouselCardsItem
+		obj.Cards = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetCards(), "getter should return the property value")
+	})
+
+	t.Run("GetCards_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarousel{}
+		obj.Cards = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetCards(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetCards_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarousel
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetCards() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateCarousel(t *testing.T) {
+	t.Run("SetCards_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarousel{}
+		var fernTestValueCards []*WhatsAppSendTemplateCarouselCardsItem
+
+		// Act
+		obj.SetCards(fernTestValueCards)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersWhatsAppSendTemplateCarouselCardsItem(t *testing.T) {
+	t.Run("SetMediaURL", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		var fernTestValueMediaURL string
+		obj.SetMediaURL(fernTestValueMediaURL)
+		assert.Equal(t, fernTestValueMediaURL, obj.MediaURL)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetPlaceholders", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		var fernTestValuePlaceholders []string
+		obj.SetPlaceholders(fernTestValuePlaceholders)
+		assert.Equal(t, fernTestValuePlaceholders, obj.Placeholders)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetButtons", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		var fernTestValueButtons []*WhatsAppSendTemplateCarouselCardsItemButtonsItem
+		obj.SetButtons(fernTestValueButtons)
+		assert.Equal(t, fernTestValueButtons, obj.Buttons)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateCarouselCardsItem(t *testing.T) {
+	t.Run("GetMediaURL", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		var expected string
+		obj.MediaURL = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetMediaURL(), "getter should return the property value")
+	})
+
+	t.Run("GetMediaURL_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarouselCardsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetMediaURL() // Should return zero value
+	})
+
+	t.Run("GetPlaceholders", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		var expected []string
+		obj.Placeholders = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetPlaceholders(), "getter should return the property value")
+	})
+
+	t.Run("GetPlaceholders_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		obj.Placeholders = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetPlaceholders(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetPlaceholders_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarouselCardsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetPlaceholders() // Should return zero value
+	})
+
+	t.Run("GetButtons", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		var expected []*WhatsAppSendTemplateCarouselCardsItemButtonsItem
+		obj.Buttons = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetButtons(), "getter should return the property value")
+	})
+
+	t.Run("GetButtons_NilValue", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		obj.Buttons = nil
+
+		// Act & Assert
+		assert.Nil(t, obj.GetButtons(), "getter should return nil when property is nil")
+	})
+
+	t.Run("GetButtons_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarouselCardsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetButtons() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateCarouselCardsItem(t *testing.T) {
+	t.Run("SetMediaURL_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		var fernTestValueMediaURL string
+
+		// Act
+		obj.SetMediaURL(fernTestValueMediaURL)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetPlaceholders_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		var fernTestValuePlaceholders []string
+
+		// Act
+		obj.SetPlaceholders(fernTestValuePlaceholders)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetButtons_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		var fernTestValueButtons []*WhatsAppSendTemplateCarouselCardsItemButtonsItem
+
+		// Act
+		obj.SetButtons(fernTestValueButtons)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+}
+
+func TestSettersWhatsAppSendTemplateCarouselCardsItemButtonsItem(t *testing.T) {
+	t.Run("SetType", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateCarouselCardsItemButtonsItem{}
+		var fernTestValueType WhatsAppSendTemplateCarouselCardsItemButtonsItemType
+		obj.SetType(fernTestValueType)
+		assert.Equal(t, fernTestValueType, obj.Type)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+	t.Run("SetParameter", func(t *testing.T) {
+		obj := &WhatsAppSendTemplateCarouselCardsItemButtonsItem{}
+		var fernTestValueParameter string
+		obj.SetParameter(fernTestValueParameter)
+		assert.Equal(t, fernTestValueParameter, obj.Parameter)
+		assert.NotNil(t, obj.explicitFields)
+	})
+
+}
+
+func TestGettersWhatsAppSendTemplateCarouselCardsItemButtonsItem(t *testing.T) {
+	t.Run("GetType", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItemButtonsItem{}
+		var expected WhatsAppSendTemplateCarouselCardsItemButtonsItemType
+		obj.Type = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetType(), "getter should return the property value")
+	})
+
+	t.Run("GetType_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarouselCardsItemButtonsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetType() // Should return zero value
+	})
+
+	t.Run("GetParameter", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItemButtonsItem{}
+		var expected string
+		obj.Parameter = expected
+
+		// Act & Assert
+		assert.Equal(t, expected, obj.GetParameter(), "getter should return the property value")
+	})
+
+	t.Run("GetParameter_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarouselCardsItemButtonsItem
+		// Should not panic - getters should handle nil receiver gracefully
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("Getter panicked on nil receiver: %v", r)
+			}
+		}()
+		_ = obj.GetParameter() // Should return zero value
+	})
+
+}
+
+func TestSettersMarkExplicitWhatsAppSendTemplateCarouselCardsItemButtonsItem(t *testing.T) {
+	t.Run("SetType_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItemButtonsItem{}
+		var fernTestValueType WhatsAppSendTemplateCarouselCardsItemButtonsItemType
+
+		// Act
+		obj.SetType(fernTestValueType)
+
+		// Assert - object with explicitly set field can be marshaled/unmarshaled
+		bytes, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed for test setup")
+
+		// This test ensures JSON marshaling and unmarshaling succeed when the field has a zero/nil value
+		// Detect if marshaled JSON is an object or primitive to use correct unmarshal target
+		if len(bytes) > 0 && bytes[0] == '{' {
+			// JSON object - unmarshal into map
+			var unmarshaled map[string]interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		} else {
+			// JSON primitive (string, number, boolean, null) - unmarshal into interface{}
+			var unmarshaled interface{}
+			err = json.Unmarshal(bytes, &unmarshaled)
+			require.NoError(t, err, "unmarshaling should succeed for test verification")
+		}
+
+		// Note: This does not explicitly assert the presence of a specific JSON field
+		// It verifies that setting a field via setter allows successful JSON round-trip
+	})
+
+	t.Run("SetParameter_MarksExplicit", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItemButtonsItem{}
+		var fernTestValueParameter string
+
+		// Act
+		obj.SetParameter(fernTestValueParameter)
 
 		// Assert - object with explicitly set field can be marshaled/unmarshaled
 		bytes, err := json.Marshal(obj)
@@ -63641,6 +64142,105 @@ func TestJSONMarshalingWhatsAppSendTemplateButton(t *testing.T) {
 	})
 }
 
+func TestJSONMarshalingWhatsAppSendTemplateCarousel(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarousel{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateCarousel
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateCarousel
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateCarousel
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateCarouselCardsItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateCarouselCardsItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateCarouselCardsItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateCarouselCardsItem
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
+func TestJSONMarshalingWhatsAppSendTemplateCarouselCardsItemButtonsItem(t *testing.T) {
+	t.Run("MarshalUnmarshal", func(t *testing.T) {
+		t.Parallel()
+		// Arrange
+		obj := &WhatsAppSendTemplateCarouselCardsItemButtonsItem{}
+
+		// Act - Marshal to JSON
+		data, err := json.Marshal(obj)
+		require.NoError(t, err, "marshaling should succeed")
+		assert.NotNil(t, data, "marshaled data should not be nil")
+		assert.NotEmpty(t, data, "marshaled data should not be empty")
+
+		// Unmarshal back and verify round-trip
+		var unmarshaled WhatsAppSendTemplateCarouselCardsItemButtonsItem
+		err = json.Unmarshal(data, &unmarshaled)
+		assert.NoError(t, err, "round-trip unmarshal should succeed")
+	})
+
+	t.Run("UnmarshalInvalidJSON", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateCarouselCardsItemButtonsItem
+		err := json.Unmarshal([]byte(`{invalid json}`), &obj)
+		assert.Error(t, err, "unmarshaling invalid JSON should return an error")
+	})
+
+	t.Run("UnmarshalEmptyObject", func(t *testing.T) {
+		t.Parallel()
+		var obj WhatsAppSendTemplateCarouselCardsItemButtonsItem
+		err := json.Unmarshal([]byte(`{}`), &obj)
+		assert.NoError(t, err, "unmarshaling empty object should succeed")
+	})
+}
+
 func TestJSONMarshalingWhatsAppSendTemplateHeader(t *testing.T) {
 	t.Run("MarshalUnmarshal", func(t *testing.T) {
 		t.Parallel()
@@ -67918,6 +68518,54 @@ func TestStringWhatsAppSendTemplateButton(t *testing.T) {
 	})
 }
 
+func TestStringWhatsAppSendTemplateCarousel(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateCarousel{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarousel
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateCarouselCardsItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarouselCardsItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
+func TestStringWhatsAppSendTemplateCarouselCardsItemButtonsItem(t *testing.T) {
+	t.Run("StringMethod", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateCarouselCardsItemButtonsItem{}
+		result := obj.String()
+		assert.NotEmpty(t, result, "String() should return a non-empty representation")
+	})
+
+	t.Run("StringMethod_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarouselCardsItemButtonsItem
+		result := obj.String()
+		assert.Equal(t, "<nil>", result, "String() should return <nil> for nil receiver")
+	})
+}
+
 func TestStringWhatsAppSendTemplateHeader(t *testing.T) {
 	t.Run("StringMethod", func(t *testing.T) {
 		t.Parallel()
@@ -70137,6 +70785,13 @@ func TestEnumWhatsAppMessageErrorCode(t *testing.T) {
 		assert.Equal(t, WhatsAppMessageErrorCode("DELIVERY_FAILED"), val, "enum value should match expected wire value")
 	})
 
+	t.Run("NewFromString_DESTINATION_NOT_PRICED", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewWhatsAppMessageErrorCodeFromString("DESTINATION_NOT_PRICED")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, WhatsAppMessageErrorCode("DESTINATION_NOT_PRICED"), val, "enum value should match expected wire value")
+	})
+
 	t.Run("NewFromString_Invalid", func(t *testing.T) {
 		_, err := NewWhatsAppMessageErrorCodeFromString("invalid_value_that_does_not_exist")
 		assert.Error(t, err)
@@ -70494,6 +71149,28 @@ func TestEnumWhatsAppSendTemplateButtonType(t *testing.T) {
 
 	t.Run("Ptr", func(t *testing.T) {
 		val, err := NewWhatsAppSendTemplateButtonTypeFromString("quick_reply")
+		assert.NoError(t, err)
+		ptr := val.Ptr()
+		assert.NotNil(t, ptr)
+		assert.Equal(t, val, *ptr)
+	})
+}
+
+func TestEnumWhatsAppSendTemplateCarouselCardsItemButtonsItemType(t *testing.T) {
+	t.Run("NewFromString_url", func(t *testing.T) {
+		t.Parallel()
+		val, err := NewWhatsAppSendTemplateCarouselCardsItemButtonsItemTypeFromString("url")
+		assert.NoError(t, err, "valid enum value should not return error")
+		assert.Equal(t, WhatsAppSendTemplateCarouselCardsItemButtonsItemType("url"), val, "enum value should match expected wire value")
+	})
+
+	t.Run("NewFromString_Invalid", func(t *testing.T) {
+		_, err := NewWhatsAppSendTemplateCarouselCardsItemButtonsItemTypeFromString("invalid_value_that_does_not_exist")
+		assert.Error(t, err)
+	})
+
+	t.Run("Ptr", func(t *testing.T) {
+		val, err := NewWhatsAppSendTemplateCarouselCardsItemButtonsItemTypeFromString("url")
 		assert.NoError(t, err)
 		ptr := val.Ptr()
 		assert.NotNil(t, ptr)
@@ -75350,6 +76027,75 @@ func TestExtraPropertiesWhatsAppSendTemplateButton(t *testing.T) {
 	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
 		t.Parallel()
 		var obj *WhatsAppSendTemplateButton
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateCarousel(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateCarousel{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarousel
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateCarouselCardsItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateCarouselCardsItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarouselCardsItem
+		extraProps := obj.GetExtraProperties()
+		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
+	})
+}
+
+func TestExtraPropertiesWhatsAppSendTemplateCarouselCardsItemButtonsItem(t *testing.T) {
+	t.Run("GetExtraProperties", func(t *testing.T) {
+		t.Parallel()
+		obj := &WhatsAppSendTemplateCarouselCardsItemButtonsItem{}
+		// Should not panic when calling GetExtraProperties()
+		defer func() {
+			if r := recover(); r != nil {
+				t.Errorf("GetExtraProperties() panicked: %v", r)
+			}
+		}()
+		extraProps := obj.GetExtraProperties()
+		// Result can be nil or an empty/non-empty map
+		_ = extraProps
+	})
+
+	t.Run("GetExtraProperties_NilReceiver", func(t *testing.T) {
+		t.Parallel()
+		var obj *WhatsAppSendTemplateCarouselCardsItemButtonsItem
 		extraProps := obj.GetExtraProperties()
 		assert.Nil(t, extraProps, "nil receiver should return nil without panicking")
 	})

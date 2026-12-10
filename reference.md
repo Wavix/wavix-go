@@ -5408,6 +5408,9 @@ Returns a paginated list of phone numbers available for purchase in the specifie
 request := &buy.ListNumbersRequest{
         CountryID: 1,
         CityID: 1,
+        PerPage: v3.Int(
+            25,
+        ),
     }
 client.Buy.Numbers.List(
         context.TODO(),

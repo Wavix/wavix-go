@@ -19962,6 +19962,7 @@ type WhatsAppMessageError struct {
 	// - `SERVICE_UNAVAILABLE` — The provider was unavailable and couldn't take the message. Sending it again later can help.
 	// - `MESSAGE_EXPIRED` — The message expired before it was delivered.
 	// - `DELIVERY_FAILED` — The message wasn't delivered, and the cause isn't one of the other codes.
+	// - `DESTINATION_NOT_PRICED` — Messages to this country aren't priced for your account. Contact Wavix support.
 	Code WhatsAppMessageErrorCode `json:"code" url:"code"`
 	// Finer cause within `code`, or `null` when Wavix has no finer cause. Wavix can add values, so handle a value you don't recognize by `code` alone. Possible values:
 	//
@@ -19985,6 +19986,9 @@ type WhatsAppMessageError struct {
 	// - `MEDIA_UNSUPPORTED` — With `DELIVERY_FAILED`. WhatsApp doesn't support the media file or its format.
 	// - `MEDIA_INVALID` — With `DELIVERY_FAILED`. The media file couldn't be read or uploaded.
 	// - `CONTENT_BLOCKED` — With `DELIVERY_FAILED`. WhatsApp blocked the content for a policy violation.
+	// - `CONTACT_VALUE_MISSING` — With `INVALID_TEMPLATE_PARAMETERS`. The contact has no value for one of the template's variables.
+	// - `CAROUSEL_CARD_TEXT_TOO_LONG` — With `INVALID_TEMPLATE_PARAMETERS`. Carousel card text is too long
+	// - `MESSAGE_TEXT_TOO_LONG` — With `INVALID_TEMPLATE_PARAMETERS`. Message text is too long
 	Subcode *string `json:"subcode,omitempty" url:"subcode,omitempty"`
 	// Short explanation for people, from the most specific of `subcode` and `code`. The text can change, so base your logic on `code`, `subcode`, and `action` instead.
 	Message string `json:"message" url:"message"`
@@ -20180,6 +20184,7 @@ func (w WhatsAppMessageErrorAction) Ptr() *WhatsAppMessageErrorAction {
 // - `SERVICE_UNAVAILABLE` — The provider was unavailable and couldn't take the message. Sending it again later can help.
 // - `MESSAGE_EXPIRED` — The message expired before it was delivered.
 // - `DELIVERY_FAILED` — The message wasn't delivered, and the cause isn't one of the other codes.
+// - `DESTINATION_NOT_PRICED` — Messages to this country aren't priced for your account. Contact Wavix support.
 type WhatsAppMessageErrorCode string
 
 const (
@@ -20196,6 +20201,7 @@ const (
 	WhatsAppMessageErrorCodeServiceUnavailable        WhatsAppMessageErrorCode = "SERVICE_UNAVAILABLE"
 	WhatsAppMessageErrorCodeMessageExpired            WhatsAppMessageErrorCode = "MESSAGE_EXPIRED"
 	WhatsAppMessageErrorCodeDeliveryFailed            WhatsAppMessageErrorCode = "DELIVERY_FAILED"
+	WhatsAppMessageErrorCodeDestinationNotPriced      WhatsAppMessageErrorCode = "DESTINATION_NOT_PRICED"
 )
 
 func NewWhatsAppMessageErrorCodeFromString(s string) (WhatsAppMessageErrorCode, error) {
@@ -20226,6 +20232,8 @@ func NewWhatsAppMessageErrorCodeFromString(s string) (WhatsAppMessageErrorCode, 
 		return WhatsAppMessageErrorCodeMessageExpired, nil
 	case "DELIVERY_FAILED":
 		return WhatsAppMessageErrorCodeDeliveryFailed, nil
+	case "DESTINATION_NOT_PRICED":
+		return WhatsAppMessageErrorCodeDestinationNotPriced, nil
 	}
 	var t WhatsAppMessageErrorCode
 	return "", fmt.Errorf("%s is not a valid %T", s, t)
@@ -24360,6 +24368,7 @@ var (
 	whatsAppSendTemplateFieldPlaceholders = big.NewInt(1 << 2)
 	whatsAppSendTemplateFieldHeader       = big.NewInt(1 << 3)
 	whatsAppSendTemplateFieldButtons      = big.NewInt(1 << 4)
+	whatsAppSendTemplateFieldCarousel     = big.NewInt(1 << 5)
 )
 
 type WhatsAppSendTemplate struct {
@@ -24372,6 +24381,8 @@ type WhatsAppSendTemplate struct {
 	Header       *WhatsAppSendTemplateHeader `json:"header,omitempty" url:"header,omitempty"`
 	// Dynamic values for the template's `buttons` component, one entry per button, matching the template's button order. Each entry accepts only the fields its `type` uses.
 	Buttons []*WhatsAppSendTemplateButton `json:"buttons,omitempty" url:"buttons,omitempty"`
+	// Values for the cards of a carousel template, one entry per card of the template, in the template's card order. Send it only for a carousel template, and without `header` or `buttons`.
+	Carousel *WhatsAppSendTemplateCarousel `json:"carousel,omitempty" url:"carousel,omitempty"`
 
 	// Private bitmask of fields set to an explicit value and therefore not to be omitted
 	explicitFields *big.Int `json:"-" url:"-"`
@@ -24413,6 +24424,13 @@ func (w *WhatsAppSendTemplate) GetButtons() []*WhatsAppSendTemplateButton {
 		return nil
 	}
 	return w.Buttons
+}
+
+func (w *WhatsAppSendTemplate) GetCarousel() *WhatsAppSendTemplateCarousel {
+	if w == nil {
+		return nil
+	}
+	return w.Carousel
 }
 
 func (w *WhatsAppSendTemplate) GetExtraProperties() map[string]interface{} {
@@ -24462,6 +24480,13 @@ func (w *WhatsAppSendTemplate) SetHeader(header *WhatsAppSendTemplateHeader) {
 func (w *WhatsAppSendTemplate) SetButtons(buttons []*WhatsAppSendTemplateButton) {
 	w.Buttons = buttons
 	w.require(whatsAppSendTemplateFieldButtons)
+}
+
+// SetCarousel sets the Carousel field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplate) SetCarousel(carousel *WhatsAppSendTemplateCarousel) {
+	w.Carousel = carousel
+	w.require(whatsAppSendTemplateFieldCarousel)
 }
 
 func (w *WhatsAppSendTemplate) UnmarshalJSON(data []byte) error {
@@ -24784,6 +24809,333 @@ func NewWhatsAppSendTemplateButtonTypeFromString(s string) (WhatsAppSendTemplate
 }
 
 func (w WhatsAppSendTemplateButtonType) Ptr() *WhatsAppSendTemplateButtonType {
+	return &w
+}
+
+// Values for the cards of a carousel template, one entry per card of the template, in the template's card order. Send it only for a carousel template, and without `header` or `buttons`.
+var (
+	whatsAppSendTemplateCarouselFieldCards = big.NewInt(1 << 0)
+)
+
+type WhatsAppSendTemplateCarousel struct {
+	// The cards of the carousel.
+	Cards []*WhatsAppSendTemplateCarouselCardsItem `json:"cards" url:"cards"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateCarousel) GetCards() []*WhatsAppSendTemplateCarouselCardsItem {
+	if w == nil {
+		return nil
+	}
+	return w.Cards
+}
+
+func (w *WhatsAppSendTemplateCarousel) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateCarousel) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetCards sets the Cards field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateCarousel) SetCards(cards []*WhatsAppSendTemplateCarouselCardsItem) {
+	w.Cards = cards
+	w.require(whatsAppSendTemplateCarouselFieldCards)
+}
+
+func (w *WhatsAppSendTemplateCarousel) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateCarousel
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateCarousel(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateCarousel) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateCarousel
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateCarousel) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+var (
+	whatsAppSendTemplateCarouselCardsItemFieldMediaURL     = big.NewInt(1 << 0)
+	whatsAppSendTemplateCarouselCardsItemFieldPlaceholders = big.NewInt(1 << 1)
+	whatsAppSendTemplateCarouselCardsItemFieldButtons      = big.NewInt(1 << 2)
+)
+
+type WhatsAppSendTemplateCarouselCardsItem struct {
+	// HTTPS link to the card's image or video, matching the format of the template's card header. A video must be an MP4.
+	MediaURL string `json:"media_url" url:"media_url"`
+	// Values substituted into the card body's `{{n}}` placeholders, in order.
+	Placeholders []string `json:"placeholders,omitempty" url:"placeholders,omitempty"`
+	// Values for the card's URL buttons that end in a variable, in the card's button order. Quick-reply, phone and fixed-link buttons take no value.
+	Buttons []*WhatsAppSendTemplateCarouselCardsItemButtonsItem `json:"buttons,omitempty" url:"buttons,omitempty"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItem) GetMediaURL() string {
+	if w == nil {
+		return ""
+	}
+	return w.MediaURL
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItem) GetPlaceholders() []string {
+	if w == nil {
+		return nil
+	}
+	return w.Placeholders
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItem) GetButtons() []*WhatsAppSendTemplateCarouselCardsItemButtonsItem {
+	if w == nil {
+		return nil
+	}
+	return w.Buttons
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItem) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItem) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetMediaURL sets the MediaURL field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateCarouselCardsItem) SetMediaURL(mediaURL string) {
+	w.MediaURL = mediaURL
+	w.require(whatsAppSendTemplateCarouselCardsItemFieldMediaURL)
+}
+
+// SetPlaceholders sets the Placeholders field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateCarouselCardsItem) SetPlaceholders(placeholders []string) {
+	w.Placeholders = placeholders
+	w.require(whatsAppSendTemplateCarouselCardsItemFieldPlaceholders)
+}
+
+// SetButtons sets the Buttons field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateCarouselCardsItem) SetButtons(buttons []*WhatsAppSendTemplateCarouselCardsItemButtonsItem) {
+	w.Buttons = buttons
+	w.require(whatsAppSendTemplateCarouselCardsItemFieldButtons)
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateCarouselCardsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateCarouselCardsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItem) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateCarouselCardsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItem) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+var (
+	whatsAppSendTemplateCarouselCardsItemButtonsItemFieldType      = big.NewInt(1 << 0)
+	whatsAppSendTemplateCarouselCardsItemButtonsItemFieldParameter = big.NewInt(1 << 1)
+)
+
+type WhatsAppSendTemplateCarouselCardsItemButtonsItem struct {
+	// Button type. Only `url` takes a value.
+	Type WhatsAppSendTemplateCarouselCardsItemButtonsItemType `json:"type" url:"type"`
+	// Value appended to the button's link.
+	Parameter string `json:"parameter" url:"parameter"`
+
+	// Private bitmask of fields set to an explicit value and therefore not to be omitted
+	explicitFields *big.Int `json:"-" url:"-"`
+
+	extraProperties map[string]interface{}
+	rawJSON         json.RawMessage
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItemButtonsItem) GetType() WhatsAppSendTemplateCarouselCardsItemButtonsItemType {
+	if w == nil {
+		return ""
+	}
+	return w.Type
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItemButtonsItem) GetParameter() string {
+	if w == nil {
+		return ""
+	}
+	return w.Parameter
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItemButtonsItem) GetExtraProperties() map[string]interface{} {
+	if w == nil {
+		return nil
+	}
+	return w.extraProperties
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItemButtonsItem) require(field *big.Int) {
+	if w.explicitFields == nil {
+		w.explicitFields = big.NewInt(0)
+	}
+	w.explicitFields.Or(w.explicitFields, field)
+}
+
+// SetType sets the Type field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateCarouselCardsItemButtonsItem) SetType(type_ WhatsAppSendTemplateCarouselCardsItemButtonsItemType) {
+	w.Type = type_
+	w.require(whatsAppSendTemplateCarouselCardsItemButtonsItemFieldType)
+}
+
+// SetParameter sets the Parameter field and marks it as non-optional;
+// this prevents an empty or null value for this field from being omitted during serialization.
+func (w *WhatsAppSendTemplateCarouselCardsItemButtonsItem) SetParameter(parameter string) {
+	w.Parameter = parameter
+	w.require(whatsAppSendTemplateCarouselCardsItemButtonsItemFieldParameter)
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItemButtonsItem) UnmarshalJSON(data []byte) error {
+	type unmarshaler WhatsAppSendTemplateCarouselCardsItemButtonsItem
+	var value unmarshaler
+	if err := json.Unmarshal(data, &value); err != nil {
+		return err
+	}
+	*w = WhatsAppSendTemplateCarouselCardsItemButtonsItem(value)
+	extraProperties, err := internal.ExtractExtraProperties(data, *w)
+	if err != nil {
+		return err
+	}
+	w.extraProperties = extraProperties
+	w.rawJSON = json.RawMessage(data)
+	return nil
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItemButtonsItem) MarshalJSON() ([]byte, error) {
+	type embed WhatsAppSendTemplateCarouselCardsItemButtonsItem
+	var marshaler = struct {
+		embed
+	}{
+		embed: embed(*w),
+	}
+	explicitMarshaler := internal.HandleExplicitFields(marshaler, w.explicitFields)
+	return json.Marshal(explicitMarshaler)
+}
+
+func (w *WhatsAppSendTemplateCarouselCardsItemButtonsItem) String() string {
+	if w == nil {
+		return "<nil>"
+	}
+	if len(w.rawJSON) > 0 {
+		if value, err := internal.StringifyJSON(w.rawJSON); err == nil {
+			return value
+		}
+	}
+	if value, err := internal.StringifyJSON(w); err == nil {
+		return value
+	}
+	return fmt.Sprintf("%#v", w)
+}
+
+// Button type. Only `url` takes a value.
+type WhatsAppSendTemplateCarouselCardsItemButtonsItemType string
+
+const (
+	WhatsAppSendTemplateCarouselCardsItemButtonsItemTypeURL WhatsAppSendTemplateCarouselCardsItemButtonsItemType = "url"
+)
+
+func NewWhatsAppSendTemplateCarouselCardsItemButtonsItemTypeFromString(s string) (WhatsAppSendTemplateCarouselCardsItemButtonsItemType, error) {
+	switch s {
+	case "url":
+		return WhatsAppSendTemplateCarouselCardsItemButtonsItemTypeURL, nil
+	}
+	var t WhatsAppSendTemplateCarouselCardsItemButtonsItemType
+	return "", fmt.Errorf("%s is not a valid %T", s, t)
+}
+
+func (w WhatsAppSendTemplateCarouselCardsItemButtonsItemType) Ptr() *WhatsAppSendTemplateCarouselCardsItemButtonsItemType {
 	return &w
 }
 
