@@ -11,6 +11,7 @@ import (
 	testing "testing"
 
 	require "github.com/stretchr/testify/require"
+	v3 "github.com/wavix/wavix-go-sdk/v3"
 	buy "github.com/wavix/wavix-go-sdk/v3/buy"
 	client "github.com/wavix/wavix-go-sdk/v3/client"
 	option "github.com/wavix/wavix-go-sdk/v3/option"
@@ -91,6 +92,9 @@ func TestBuyNumbersListWithWireMock(
 	request := &buy.ListNumbersRequest{
 		CountryID: 1,
 		CityID:    1,
+		PerPage: v3.Int(
+			25,
+		),
 	}
 	_, invocationErr := client.Buy.Numbers.List(
 		context.TODO(),
@@ -101,5 +105,5 @@ func TestBuyNumbersListWithWireMock(
 	)
 
 	require.NoError(t, invocationErr, "Client method call should succeed")
-	VerifyRequestCount(t, "TestBuyNumbersListWithWireMock", "GET", "/v1/buy/countries/1/cities/1/dids", nil, 1)
+	VerifyRequestCount(t, "TestBuyNumbersListWithWireMock", "GET", "/v1/buy/countries/1/cities/1/dids", map[string]interface{}{"per_page": "25"}, 1)
 }

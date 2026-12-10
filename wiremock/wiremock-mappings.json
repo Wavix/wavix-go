@@ -2160,11 +2160,16 @@
           "city_id": {
             "equalTo": "1"
           }
+        },
+        "queryParameters": {
+          "per_page": {
+            "equalTo": "25"
+          }
         }
       },
       "response": {
         "status": 200,
-        "body": "{\n  \"dids\": [\n    {\n      \"id\": 541139862174,\n      \"activation_fee\": \"15.0\",\n      \"monthly_fee\": \"10.0\",\n      \"per_min\": \"0.01\",\n      \"channels\": \"4\",\n      \"city\": \"Buenos Aires\",\n      \"country\": \"Argentina\",\n      \"country_short_name\": \"AR\",\n      \"cnam\": false,\n      \"free_min\": 0,\n      \"number\": \"541139862174\",\n      \"require_docs\": [\n        \"address\"\n      ],\n      \"sms_enabled\": false,\n      \"sms_price\": 0,\n      \"domestic_cli\": false\n    }\n  ],\n  \"pagination\": {\n    \"current_page\": 1,\n    \"per_page\": 50,\n    \"total\": 1,\n    \"total_pages\": 1\n  }\n}",
+        "body": "{\n  \"dids\": [\n    {\n      \"id\": 541139862174,\n      \"activation_fee\": \"15.0\",\n      \"monthly_fee\": \"10.0\",\n      \"per_min\": \"0.01\",\n      \"channels\": \"4\",\n      \"city\": \"Buenos Aires\",\n      \"country\": \"Argentina\",\n      \"country_short_name\": \"AR\",\n      \"cnam\": false,\n      \"free_min\": 0,\n      \"number\": \"541139862174\",\n      \"require_docs\": [\n        \"address\"\n      ],\n      \"sms_enabled\": false,\n      \"sms_price\": 0,\n      \"domestic_cli\": false\n    }\n  ],\n  \"pagination\": {\n    \"current_page\": 1,\n    \"per_page\": 25,\n    \"total\": 1,\n    \"total_pages\": 1\n  }\n}",
         "headers": {
           "Content-Type": "application/json"
         }
